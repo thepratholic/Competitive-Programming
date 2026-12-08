@@ -1,0 +1,11 @@
+5
+3
+aba
+4
+abaa
+5
+aabac
+4
+aaaa
+6
+zzxyzz
