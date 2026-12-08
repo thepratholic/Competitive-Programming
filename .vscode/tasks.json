@@ -1,25 +1,20 @@
 {
-  "version": "2.0.0",
-  "tasks": [
-    {
-      "label": "Run Python File",
-      "type": "shell",
-      "command": "python",
-      "args": [
-        "${file}",
-        "<",
-        "input.txt",
-        ">",
-        "output.txt"
-      ],
-      "presentation": {
-        "reveal": "never"
-      },
-      "group": {
-        "kind": "build",
-        "isDefault": true
-      },
-      "problemMatcher": []
-    }
-  ]
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "CP Run",
+            "type": "shell",
+            "command": "type nul > output.txt && g++ -std=c++17 -Wall \"${file}\" -o \"%TEMP%\\cp_sol.exe\" && \"%TEMP%\\cp_sol.exe\" < input.txt > output.txt",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "shell": {
+                    "executable": "cmd.exe",
+                    "args": ["/d", "/c"]
+                }
+            },
+            "group": { "kind": "build", "isDefault": true },
+            "presentation": { "reveal": "always", "clear": true },
+            "problemMatcher": "$gcc"
+        }
+    ]
 }

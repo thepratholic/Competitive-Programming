@@ -1,8 +1,4 @@
 {
-    "files.associations": {
-        "iostream": "cpp",
-        "cmath": "cpp",
-        "tuple": "cpp"
-    },
-    "C_Cpp.errorSquiggles": "disabled"
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 500
 }
