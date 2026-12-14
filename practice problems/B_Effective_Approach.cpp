@@ -1,76 +1,44 @@
 #include <bits/stdc++.h>
-
 using namespace std;
+#define int long long
+#define endl '\n'
 
-#define ll long long
-#define f(i, n) for (ll i = 0; i < n; i++)
-#define ia(a, n) \
-    ll a[n];     \
-    f(i, n) cin >> a[i]
-#define iv(v, n) \
-    vector<ll> v(n); \
-    f(i, n) cin >> v[i]
-#define MOD (1000000007)
-#define INF 1000000000000000000LL // Infinity for ll
-#define mp make_pair
-#define nline '\n'
-#define yes cout << "YES\n"
-#define no cout << "NO\n"
-
-
-
-// read question properly
-// don't forget newlines!!!!!!
-// take care about cin >> t;
-// comment the optimization before debugging
-// ALWAYS USE FIXED << SETPRECISION WHILE OUTPUTTING FLOATS
-
-void solve()
-{
-    int n;
-    cin >> n;
-    int x;
-    int pos[100001];
-    for(int i = 0; i < n ; i++) {
-        cin >> x;
-        pos[x] = i;
-    }
-    long long petya = 0, vasya = 0;
-    int m;
-    cin >> m;
-    while(m--) {
-        cin >> x;
-
-        vasya += pos[x] + 1;
-        petya += n - pos[x];
+void solve() {
+    int n; cin >> n;
+    vector<int> a(n);
+    unordered_map<int, int> pos;
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+        pos[a[i]] = i;
     }
 
+    int m{}; cin >> m;
+    vector<int> b(m);
+    for (int i = 0; i < m; i++) {
+        cin >> b[i];
+    }
+
+    int vasya = 0, petya = 0;
+    for (int i = 0; i < m; i++) {
+        vasya += pos[b[i]] + 1;
+        petya += n - pos[b[i]];
+    }
     cout << vasya << " " << petya << endl;
 
 }
+// TC : 
+// SC : 
 
-int main()
-{
-#ifdef PRADY
-    freopen("input.txt", "r", stdin);
-    freopen("output.txt", "w", stdout);
-    clock_t T = clock();
-#endif
-
+signed main() {
     ios_base::sync_with_stdio(false);
-    cin.tie(NULL);
-    cout.tie(NULL);
+    cin.tie(nullptr);
+    cout.tie(nullptr);
 
-    long long t = 1;
+    int t = 1;
     // cin >> t;
+    while (t--) {
+        solve();
+    }
 
-    // while (t--)
-    // {
-    solve();
-    // }
-
-#ifdef PRADY
-    cout << "\nTime taken: " << ((float)(clock() - T)) / CLOCKS_PER_SEC << " seconds";
-#endif
     return 0;
 }
