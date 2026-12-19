@@ -1,3 +1,4 @@
-YES
-YES
-NO
+Bob
+Tie
+Alice
+Alice
