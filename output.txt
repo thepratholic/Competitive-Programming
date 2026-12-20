@@ -1,4 +1,3 @@
-Bob
-Tie
-Alice
-Alice
+50
+0
+31
