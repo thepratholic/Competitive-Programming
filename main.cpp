@@ -2,11 +2,20 @@
 using namespace std;
 
 int main() {
-    tuple<int, int, int> t = {5, 7, 9};
+    vector<pair<string, int>> students = {
+        {"Ria", 90},
+        {"Aman", 90},
+        {"Dev", 80}
+    };
 
-    for (int i = 0; i < 3; i++) {
-        cout << get<0> (t) << endl;
+    auto comparator = [](const pair<string, int>& left, const pair<string, int>& right) {
+        return left.second >= right.second;
+    };
+
+    sort(students.begin(), students.end(), comparator);
+    // Output: Aman 90, Ria 90, Dev 80
+    for (const auto& s : students) {
+        cout << s.first << ' ' << s.second << '\n';
     }
-
     return 0;
 }
