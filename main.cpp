@@ -2,20 +2,16 @@
 using namespace std;
 
 int main() {
-    vector<pair<string, int>> students = {
-        {"Ria", 90},
-        {"Aman", 90},
-        {"Dev", 80}
-    };
+    vector<int> v {1, 2, 3, 4, 5, 5};
+    auto it = remove(v.begin(), v.end(), 5);
+    v.erase(it, v.end());
 
-    auto comparator = [](const pair<string, int>& left, const pair<string, int>& right) {
-        return left.second >= right.second;
-    };
+    for (auto &e : v) cout << e << " ";
+    cout << endl;
 
-    sort(students.begin(), students.end(), comparator);
-    // Output: Aman 90, Ria 90, Dev 80
-    for (const auto& s : students) {
-        cout << s.first << ' ' << s.second << '\n';
-    }
+    cout << v.size() << endl;
+
+    cout << v.size() << endl;
+
     return 0;
 }
