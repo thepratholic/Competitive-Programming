@@ -1,1 +1,4 @@
-NO
+3
+aab
+aba
+baa
